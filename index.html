@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7E — DIGITAL CLASS SYSTEM</title>
+<style>
+:root {
+  --bg:#080f1e;
+  --panel:#111c30;
+  --panel2:#17243b;
+  --text:#f4f7ff;
+  --muted:#91a1bb;
+  --accent:#5b8cff;
+  --line:#263650;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+  width:245px;
+  background:#0c1628;
+  border-right:1px solid var(--line);
+  padding:24px 16px;
+  display:flex;
+  flex-direction:column;
+}
+.logo{font-size:19px;font-weight:800;line-height:1.4}
+.logo span{color:var(--accent)}
+.subtitle{font-size:12px;color:var(--muted);margin:7px 0 28px}
+.nav-title{
+  font-size:11px;color:var(--muted);
+  text-transform:uppercase;margin:15px 10px 8px;
+}
+.nav button{
+  width:100%;padding:12px;
+  border:0;border-radius:10px;
+  background:transparent;color:#b9c6db;
+  text-align:left;margin:3px 0;
+}
+.nav button.active,.nav button:hover{
+  background:#1b2d4c;color:white;
+}
+.sidebar-bottom{margin-top:auto;color:var(--muted);font-size:12px}
+.main{flex:1;min-width:0;padding:28px}
+.topbar{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;margin-bottom:28px;
+}
+.topbar h1{font-size:25px;margin:0}
+.user{
+  background:var(--panel);padding:10px 14px;
+  border:1px solid var(--line);border-radius:12px;
+  font-size:13px;
+}
+.content{max-width:1150px;margin:auto}
+.welcome{
+  padding:28px;border-radius:18px;
+  background:linear-gradient(120deg,#17396c,#172440);
+  border:1px solid #31517c;margin-bottom:22px;
+}
+.welcome h2{font-size:25px;margin:0 0 9px}
+.welcome p{color:#c2d2eb;margin:0}
+.grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:15px;margin-bottom:22px;
+}
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  padding:20px;border-radius:15px;min-width:0;
+}
+.card .number{font-size:25px;font-weight:bold;margin:12px 0 5px}
+.muted{color:var(--muted);font-size:13px}
+.section{
+  background:var(--panel);border:1px solid var(--line);
+  padding:22px;border-radius:15px;margin-bottom:18px;
+}
+.section h3{margin:0 0 17px}
+.row-item{
+  padding:13px 0;border-bottom:1px solid var(--line);
+}
+.row-item:last-child{border:0}
+.placeholder{
+  color:var(--muted);font-size:14px;
+  padding:20px 0;
+}
+.login-wrap{
+  min-height:100vh;display:grid;place-items:center;padding:20px;
+}
+.login{
+  width:min(420px,100%);background:var(--panel);
+  border:1px solid var(--line);padding:30px;border-radius:20px;
+}
+.login h1{font-size:23px;margin-top:0}
+.field{margin:15px 0}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
+.field input,.field textarea{
+  width:100%;padding:13px;border-radius:10px;
+  border:1px solid var(--line);background:#0a1425;color:white;
+  outline:none;
+}
+.primary{
+  background:var(--accent);color:white;border:0;
+  padding:12px 17px;border-radius:10px;font-weight:bold;
+}
+.primary:disabled{opacity:.5}
+.error{color:#ff8e8e;font-size:13px;margin-top:12px}
+.hidden{display:none!important}
+.logout{
+  border:1px solid var(--line);background:transparent;
+  color:#cbd6e8;padding:9px 12px;border-radius:9px;
+}
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .sidebar{width:205px}
+}
+@media(max-width:650px){
+  .layout{display:block}
+  .sidebar{width:100%;padding:15px}
+  .sidebar-bottom{display:none}
+  .nav{display:flex;overflow-x:auto;gap:5px}
+  .nav-title{display:none}
+  .nav button{white-space:nowrap;width:auto}
+  .main{padding:17px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .topbar h1{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login-wrap">
+  <div class="login">
+    <div class="logo">7E <span> DIGITAL</span></div>
+    <p class="muted">DIGITAL CLASS SYSTEM · ГИМНАЗИЯ №80</p>
+    <h1>Вход в систему</h1>
+    <div class="field">
+      <label>Логин</label>
+      <input id="login" autocomplete="username" placeholder="Введите логин">
+    </div>
+    <div class="field">
+      <label>Пароль</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Введите пароль">
+    </div>
+    <button class="primary" id="loginButton" style="width:100%" onclick="login()">Войти</button>
+    <div id="loginError" class="error"></div>
+  </div>
+</div>
+
+<div id="app" class="layout hidden">
+  <aside class="sidebar">
+    <div class="logo">7E <span>DIGITAL</span></div>
+    <div class="subtitle">ЕДИНАЯ СИСТЕМА КЛАССА</div>
+    <div class="nav-title">Основное меню</div>
+    <div class="nav" id="navigation">
+      <button class="active" data-page="home">⌂ Главная</button>
+      <button data-page="chat">▤ Общий чат</button>
+      <button data-page="messages">✉ Сообщения</button>
+      <button data-page="announcements">◈ Объявления</button>
+      <button data-page="homework">▣ Домашние задания</button>
+      <button data-page="schedule">▦ Расписание</button>
+      <button data-page="duties">✓ Дежурства</button>
+      <button data-page="reports">▤ Отчёты</button>
+      <button data-page="admin" id="adminNav" class="hidden">⚙ Администрирование</button>
+    </div>
+    <div class="sidebar-bottom">7 «Е» · Астана · Гимназия №80<br>Digital Class System</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1 id="pageTitle">Главная</h1>
+      <div class="user">
+        <span id="userName">Пользователь</span>
+        <button class="logout" onclick="logout()">Выйти</button>
+      </div>
+    </div>
+    <div class="content" id="pageContent"></div>
+  </main>
+</div>
+
+<script>
+let currentUser = null;
+let sessionToken = null;
+
+const titles = {
+  home:'Главная',
+  chat:'Общий чат',
+  messages:'Личные сообщения',
+  announcements:'Объявления',
+  homework:'Домашние задания',
+  schedule:'Расписание',
+  duties:'Дежурства',
+  reports:'Отчёты',
+  admin:'Администрирование'
+};
+
+document.getElementById('navigation').addEventListener('click',e=>{
+  const button=e.target.closest('button[data-page]');
+  if(button) showPage(button.dataset.page);
+});
+
+function callServer(name,...args){
+  return new Promise((resolve,reject)=>{
+    if(!google || !google.script || !google.script.run){
+      reject(new Error('Сайт открыт не через Google Apps Script.'));
+      return;
+    }
+    const runner=google.script.run
+      .withSuccessHandler(resolve)
+      .withFailureHandler(reject);
+    runner[name](...args);
+  });
+}
+
+async function login(){
+  const button=document.getElementById('loginButton');
+  const error=document.getElementById('loginError');
+  button.disabled=true;
+  error.textContent='Проверка данных...';
+  try{
+    const result=await callServer(
+      'apiLogin',
+      document.getElementById('login').value.trim(),
+      document.getElementById('password').value
+    );
+    if(!result || !result.ok) throw new Error(result?.error || 'Неверный логин или пароль.');
+    sessionToken=result.token;
+    currentUser=result.user;
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
+    document.getElementById('userName').textContent=currentUser.name;
+    showPage('home');
+  }catch(e){
+    error.textContent=e.message || 'Ошибка входа.';
+  }finally{
+    button.disabled=false;
+  }
+}
+
+async function logout(){
+  try{await callServer('apiLogout',sessionToken)}catch(e){}
+  sessionToken=null;
+  currentUser=null;
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('loginScreen').classList.remove('hidden');
+  document.getElementById('password').value='';
+}
+
+function showPage(page){
+  document.querySelectorAll('.nav button').forEach(b=>{
+    b.classList.toggle('active',b.dataset.page===page);
+  });
+  document.getElementById('pageTitle').textContent=titles[page]||'Раздел';
+  const content=document.getElementById('pageContent');
+  const admin=currentUser?.role==='Главный администратор';
+  document.getElementById('adminNav').classList.toggle('hidden',!admin);
+
+  if(page==='home'){
+    content.innerHTML=`
+      <div class="welcome">
+        <h2>Добро пожаловать в 7E DIGITAL</h2>
+        <p>Единое цифровое пространство нашего класса.</p>
+      </div>
+      <div class="grid">
+        <div class="card">👥<div class="number">25</div><div class="muted">Учеников в классе</div></div>
+        <div class="card">💬<div class="number">—</div><div class="muted">Сообщений</div></div>
+        <div class="card">📢<div class="number">—</div><div class="muted">Объявлений</div></div>
+        <div class="card">📚<div class="number">—</div><div class="muted">Заданий</div></div>
+      </div>
+      <div class="section">
+        <h3>Цифровая система класса</h3>
+        <p class="muted">Общение, учебная информация, организация мероприятий и управление классными процессами.</p>
+      </div>`;
+  }else{
+    content.innerHTML=`
+      <div class="section">
+        <h3>${titles[page]}</h3>
+        <div class="placeholder">Раздел подготовлен. Подключение функций выполняется на следующем этапе.</div>
+      </div>`;
+  }
+}
+
+document.getElementById('password').addEventListener('keydown',e=>{
+  if(e.key==='Enter') login();
+});
+</script>
+</body>
+</html>
